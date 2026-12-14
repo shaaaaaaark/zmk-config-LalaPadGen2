@@ -1,0 +1,33 @@
+config IQS9151_PROBE
+	bool "E003: log IQS9151 per-channel delta values"
+	depends on I2C
+	depends on LOG
+	depends on DT_HAS_AZOTEQ_IQS9151_ENABLED
+	help
+	  Measurement-only feature for experiment E003. Periodically reads the
+	  IQS9151 Trackpad Delta Values block (0xC000) and writes CSV-style lines
+	  to the log (use together with the zmk-usb-logging snippet).
+	  Lines:
+	    E3H,rx=<n>,tx=<n>,interval_ms=<n>
+	    E3S,<seq>,<uptime_ms>,<peak_delta>,<peak_tx>,<peak_rx>
+	    E3R,<seq>,<tx>,<delta rx0>,<delta rx1>,...
+	  Do not enable in everyday firmware.
+
+if IQS9151_PROBE
+
+config IQS9151_PROBE_INTERVAL_MS
+	int "Sampling interval in milliseconds"
+	default 200
+	range 50 5000
+
+config IQS9151_PROBE_START_DELAY_MS
+	int "Delay before the first sample in milliseconds"
+	default 5000
+	help
+	  Gives the IQS9151 driver time to finish its reset and ATI.
+
+config IQS9151_PROBE_FULL_FRAME
+	bool "Log every channel (E3R lines), not only the peak (E3S)"
+	default y
+
+endif

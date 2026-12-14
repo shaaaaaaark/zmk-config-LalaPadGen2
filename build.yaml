@@ -7,3 +7,10 @@ include:
     shield: lalapadgen2_left rgbled_adapter
   - board: seeeduino_xiao_ble
     shield: settings_reset
+  # E003 measurement build (right half only). Logs IQS9151 per-channel deltas over USB.
+  # ZMK Studio is disabled in this build; flash the normal right-half firmware afterwards.
+  - board: seeeduino_xiao_ble
+    shield: lalapadgen2_right rgbled_adapter
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_IQS9151_PROBE=y -DCONFIG_ZMK_STUDIO=n -DCONFIG_LOG_BUFFER_SIZE=16384
+    artifact-name: lalapadgen2_right_e003_probe
