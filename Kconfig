@@ -9,7 +9,8 @@ config IQS9151_PROBE
 	  to the log (use together with the zmk-usb-logging snippet).
 	  Lines:
 	    E3H,rx=<n>,tx=<n>,interval_ms=<n>
-	    E3S,<seq>,<uptime_ms>,<peak_delta>,<peak_tx>,<peak_rx>
+	    E3M,force_active,<result>
+	    E3S,<seq>,<uptime_ms>,<peak_delta>,<peak_tx>,<peak_rx>,<power_mode>
 	    E3R,<seq>,<tx>,<delta rx0>,<delta rx1>,...
 	  Do not enable in everyday firmware.
 
@@ -29,5 +30,14 @@ config IQS9151_PROBE_START_DELAY_MS
 config IQS9151_PROBE_FULL_FRAME
 	bool "Log every channel (E3R lines), not only the peak (E3S)"
 	default y
+
+config IQS9151_PROBE_FORCE_ACTIVE
+	bool "Keep the IC in Active mode while measuring"
+	default y
+	help
+	  In its low-power modes the IQS9151 scans only the ALP channel, so the
+	  trackpad deltas read as zero. This switches the IC to manual control
+	  and selects Active mode, so noise is measured in the same mode as a
+	  touch. Raises the IC's current draw; measurement builds only.
 
 endif

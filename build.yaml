@@ -12,5 +12,5 @@ include:
   - board: seeeduino_xiao_ble
     shield: lalapadgen2_right rgbled_adapter
     snippet: zmk-usb-logging
-    cmake-args: -DCONFIG_IQS9151_PROBE=y -DCONFIG_ZMK_STUDIO=n -DCONFIG_LOG_BUFFER_SIZE=16384
+    cmake-args: -DCONFIG_IQS9151_PROBE=y -DCONFIG_ZMK_STUDIO=n -DCONFIG_LOG_BUFFER_SIZE=16384 -DCONFIG_LOG_BACKEND_SHOW_COLOR=n
     artifact-name: lalapadgen2_right_e003_probe
